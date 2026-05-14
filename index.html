@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonsuz Aşkım</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050505;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+        }
+
+        /* Arka Plan Neon Kalpler */
+        .ambient-heart {
+            position: absolute;
+            font-size: 20px;
+            pointer-events: none;
+            filter: drop-shadow(0 0 10px currentColor);
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.5;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-100px) rotate(20deg); }
+        }
+
+        /* Ana Kalp Tasarımı */
+        .main-heart-container {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            z-index: 100;
+        }
+
+        .main-heart-container:hover {
+            transform: scale(1.1);
+        }
+
+        .heart-svg {
+            width: 250px;
+            height: 250px;
+            fill: #ff0000;
+            filter: drop-shadow(0 0 20px #ff0000) drop-shadow(0 0 40px #ff0044);
+            animation: beat 1.2s infinite;
+        }
+
+        /* Kalp İçindeki Desen */
+        .heart-pattern {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.4);
+            stroke-width: 2;
+            stroke-dasharray: 10;
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.25); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        /* Gizli Mesaj Alanı */
+        #message-box {
+            display: none;
+            text-align: center;
+            max-width: 80%;
+            animation: fadeIn 2s forwards;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #ff2e7e;
+            text-shadow: 0 0 20px #ff2e7e;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: #ffe0eb;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Patlama Kalpleri */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 150;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Arka plan neon süslemeleri -->
+    <div id="ambient-container"></div>
+
+    <!-- Ana Kalp -->
+    <div class="main-heart-container" id="heartWrapper" onclick="explode()">
+        <svg class="heart-svg" viewBox="0 0 32 32">
+            <path d="M16 28.5L14.1 26.8C7.15 20.45 2.5 16.25 2.5 11.15C2.5 7 5.75 3.75 9.9 3.75C12.25 3.75 14.5 4.85 16 6.55C17.5 4.85 19.75 3.75 22.1 3.75C26.25 3.75 29.5 7 29.5 11.15C29.5 16.25 24.85 20.45 17.9 26.85L16 28.5Z" />
+            <!-- İç Desen -->
+            <path class="heart-pattern" d="M16 24 L10 18 M16 20 L22 14 M12 12 L20 12" />
+        </svg>
+        <p style="text-align:center; font-weight:bold; color:#ff0000; text-shadow: 0 0 10px #ff0000;">TIKLA</p>
+    </div>
+
+    <!-- Tıklayınca Açılan Mesaj -->
+    <div id="message-box">
+        <h1>Seni Çok Seviyorum!</h1>
+        <p>
+            Seninle geçen her saniye, kalbimin en parlak ışığı... <br>
+            Gökyüzündeki tüm yıldızlar bir araya gelse, <br>
+            benim sana olan aşkım kadar parlayamazlar. <br>
+            Hayatımın anlamı, en güzel manzaram, iyi ki varsın. <br><br>
+            <strong>Sonsuza Kadar Biz...</strong><br>
+            <span style="font-size: 0.8em; color: #ff2e7e;">- Can</span>
+        </p>
+    </div>
+
+    <script>
+        // Arka plan neon kalpleri oluştur
+        const ambientContainer = document.getElementById('ambient-container');
+        const colors = ['#ff00ff', '#00ffff', '#ff0000', '#ff0080', '#7000ff'];
+        
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'ambient-heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = Math.random() * 100 + 'vh';
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            ambientContainer.appendChild(heart);
+        }
+
+        // Kalp patlama fonksiyonu
+        function explode() {
+            const wrapper = document.getElementById('heartWrapper');
+            const message = document.getElementById('message-box');
+            
+            // Konum al
+            const rect = wrapper.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            // 50 tane küçük kalp fırlat
+            for (let i = 0; i < 50; i++) {
+                createParticle(centerX, centerY);
+            }
+
+            // Ana kalbi gizle ve mesajı göster
+            wrapper.style.display = 'none';
+            message.style.display = 'block';
+        }
+
+        function createParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.innerHTML = '❤️';
+            particle.style.color = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            
+            const destinationX = (Math.random() - 0.5) * 800;
+            const destinationY = (Math.random() - 0.5) * 800;
+            const rotation = Math.random() * 720;
+            const delay = Math.random() * 0.2;
+
+            document.body.appendChild(particle);
+
+            const animation = particle.animate([
+                { transform: 'translate(0, 0) scale(1) rotate(0deg)', opacity: 1 },
+                { transform: `translate(${destinationX}px, ${destinationY}px) scale(0) rotate(${rotation}deg)`, opacity: 0 }
+            ], {
+                duration: 1500 + Math.random() * 1000,
+                easing: 'cubic-bezier(0, .9, .57, 1)',
+                delay: delay
+            });
+
+            animation.onfinish = () => particle.remove();
+        }
+    </script>
+</body>
+</html>
